@@ -68,11 +68,11 @@ PHP has to be restarted after each deployment.
 
 [FrankenPHP](https://frankenphp.dev) can run the application, as `public/index.php` uses the
 [Runtime component](https://symfony.com/doc/current/components/runtime.html).
-In worker mode, the application stays in memory between requests
-(it requires PHP 8.2, for the version 7.4 of the Runtime component):
+In worker mode, the application stays in memory between requests. It needs another package, from PHP 8.1:
 
 ```
-APP_ENV=prod APP_DEBUG=0 frankenphp php-server --root public --worker public/index.php
+composer require runtime/frankenphp-symfony
+APP_RUNTIME='Runtime\FrankenPhpSymfony\Runtime' APP_ENV=prod APP_DEBUG=0 frankenphp php-server --root public --worker public/index.php
 ```
 
 The services that keep data have to implement `Symfony\Contracts\Service\ResetInterface`,

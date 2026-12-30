@@ -2,9 +2,8 @@ imports:
     - { resource: services/ }
 
 framework:
-    # The default values from Symfony 7
+    # The default values from the next versions of Symfony
     annotations: false
-    handle_all_throwables: true
     http_method_override: false
     php_errors:
         log: true
@@ -13,6 +12,7 @@ framework:
         resource: '%kernel.project_dir%/config/routings/'
         type: directory
         default_uri: '%env(DEFAULT_URI)%'
+        utf8: true
 
 when@test:
     framework:
