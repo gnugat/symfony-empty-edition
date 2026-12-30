@@ -2,9 +2,15 @@ imports:
     - { resource: services/ }
 
 framework:
+    secret: '%env(APP_SECRET)%'
     router:
         resource: '%kernel.project_dir%/config/routings/'
         type: directory
+        default_uri: '%env(DEFAULT_URI)%'
+
+when@test:
+    framework:
+        test: true
 
 services:
     _defaults:
@@ -12,12 +18,6 @@ services:
         autoconfigure: true
     App\:
         resource: '../src/'
-        exclude:
-            - '../src/DependencyInjection/'
-            - '../src/AppKernel.php'
-    App\Controller\:
-        resource: '../src/Controller/'
-        tags: ['controller.service_arguments']
     # Compiles the `.env` files for production
     Symfony\Component\Dotenv\Command\DotenvDumpCommand:
         arguments:

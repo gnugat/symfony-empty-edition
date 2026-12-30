@@ -15,9 +15,13 @@
         "symfony/dotenv": "^8.2",
         "symfony/finder": "^8.2",
         "symfony/framework-bundle": "^8.2",
+        "symfony/runtime": "^8.2",
         "symfony/yaml": "^8.2"
     },
     "config": {
+        "allow-plugins": {
+            "symfony/runtime": true
+        },
         "bump-after-update": true,
         "sort-packages": true
     }
