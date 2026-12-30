@@ -52,6 +52,18 @@ The environment is set by `APP_ENV`, and it's `dev` by default. In production:
 * run `bin/console dotenv:dump prod` when deploying, to compile the `.env` files into `.env.local.php`:
   they aren't parsed on each request anymore
 
+## Preloading
+
+PHP can load classes when it starts, instead of doing it for each request. To enable it in production,
+create the cache with `bin/console cache:clear` when deploying, then set the following in `php.ini`:
+
+```
+opcache.preload=/path/to/my-project/config/preload.php
+opcache.preload_user=www-data
+```
+
+PHP has to be restarted after each deployment.
+
 ## FrankenPHP
 
 [FrankenPHP](https://frankenphp.dev) can run the application, as `public/index.php` uses the
