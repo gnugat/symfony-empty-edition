@@ -8,12 +8,14 @@
 !config/services/.gitkeep
 !config/routings/.gitkeep
 
-!/var/logs
-/var/logs/*
-!var/logs/.gitkeep
+!/var/log
+/var/log/*
+!var/log/.gitkeep
 
 # Configuration
-/app/config/parameters.yaml
+/.env.local
+/.env.local.php
+/.env.*.local
 
 # Third Party libraries
 /vendor/

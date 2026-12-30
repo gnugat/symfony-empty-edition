@@ -12,11 +12,16 @@
     "require": {
         "php": "^8.2",
         "symfony/console": "^7.4",
+        "symfony/dotenv": "^7.4",
         "symfony/finder": "^7.4",
         "symfony/framework-bundle": "^7.4",
+        "symfony/runtime": "^7.4",
         "symfony/yaml": "^7.4"
     },
     "config": {
+        "allow-plugins": {
+            "symfony/runtime": true
+        },
         "bump-after-update": true,
         "sort-packages": true
     }

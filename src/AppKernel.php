@@ -22,20 +22,13 @@ class AppKernel extends Kernel
     #[\Override]
     public function registerContainerConfiguration(LoaderInterface $loader): void
     {
-        // Configure container
-        $configFilename = __DIR__.'/../config/services.yaml';
-        $configEnvFilename = __DIR__."/../config/services_{$this->environment}.yaml";
-        if (is_file($configEnvFilename)) {
-            $configFilename = $configEnvFilename;
-        }
-        $loader->load($configFilename);
+        $loader->load(__DIR__.'/../config/services.yaml');
     }
 
     #[\Override]
     public function getProjectDir(): string
     {
-        // Points to the app's path where the `composer.json` is.
-        // An implemenation for this is already provided in `Kernel`, but here we provide a solution that's more simple.
-        return __DIR__.'/..';
+        // `Kernel` can find it, by looking for `composer.json` on each request
+        return \dirname(__DIR__);
     }
 }
