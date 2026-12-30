@@ -24,6 +24,10 @@ services:
         autoconfigure: true
     App\:
         resource: '../src/'
+    # Allows controllers to have services in their constructor
+    App\Controller\:
+        resource: '../src/Controller/'
+        public: true
     # Compiles the `.env` files for production
     Symfony\Component\Dotenv\Command\DotenvDumpCommand:
         arguments:
