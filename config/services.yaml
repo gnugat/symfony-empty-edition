@@ -2,6 +2,12 @@ imports:
     - { resource: services/ }
 
 framework:
+    # The default values from Symfony 7
+    annotations: false
+    handle_all_throwables: true
+    http_method_override: false
+    php_errors:
+        log: true
     secret: '%env(APP_SECRET)%'
     router:
         resource: '%kernel.project_dir%/config/routings/'

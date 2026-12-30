@@ -23,4 +23,5 @@
 # }
 # ```
 controllers:
-    resource: routing.controllers
+    resource: ../../src/
+    type: attribute
