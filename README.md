@@ -28,8 +28,12 @@ php -S 127.0.0.1:8000 -t public
 
 * No Symfony Flex: add the packages you really need, and configure them yourself
 * The configuration is in `config/services.yaml` and in the `config/services` directory
-* The routes are in the `config/routings` directory, which already enables the `#[Route]` attribute
-  for the controllers in `src`
+* The routes are in the `config/routings` directory
+
+> **Note**: The Dotenv and Runtime components are installed in version 5.4, which can be used with Symfony 4.4.
+>
+> Use PHP 8.3 at most: with PHP 8.4, deprecations from the code of Symfony 4.4 are displayed in the pages,
+> which don't have the right status code in the `dev` environment.
 
 ## Environment variables
 
@@ -44,7 +48,7 @@ then use it in the configuration with `'%env(DATABASE_PASSWORD)%'`.
 php -r 'echo bin2hex(random_bytes(16)), "\n";'
 ```
 
-Set `DEFAULT_URI` to the URL of your website, to generate absolute URLs in commands.
+Set `DEFAULT_URI` to the URL of your website, to generate absolute URLs in commands (only its scheme and host are used).
 
 The environment is set by `APP_ENV`, and it's `dev` by default. In production:
 
@@ -54,7 +58,7 @@ The environment is set by `APP_ENV`, and it's `dev` by default. In production:
 
 ## Preloading
 
-PHP can load classes when it starts, instead of doing it for each request. To enable it in production,
+From version 7.4, PHP can load classes when it starts, instead of doing it for each request. To enable it in production,
 create the cache with `bin/console cache:clear` when deploying, then set the following in `php.ini`:
 
 ```
@@ -66,17 +70,13 @@ PHP has to be restarted after each deployment.
 
 ## FrankenPHP
 
-[FrankenPHP](https://frankenphp.dev) can run the application, as `public/index.php` uses the
-[Runtime component](https://symfony.com/doc/current/components/runtime.html).
-In worker mode, the application stays in memory between requests. It needs another package, from PHP 8.1:
+[FrankenPHP](https://frankenphp.dev) can run the application:
 
 ```
-composer require runtime/frankenphp-symfony
-APP_RUNTIME='Runtime\FrankenPhpSymfony\Runtime' APP_ENV=prod APP_DEBUG=0 frankenphp php-server --root public --worker public/index.php
+APP_ENV=prod APP_DEBUG=0 frankenphp php-server --root public
 ```
 
-The services that keep data have to implement `Symfony\Contracts\Service\ResetInterface`,
-so that it isn't shared between requests.
+Its worker mode, where the application stays in memory between requests, needs Symfony 5.4.
 
 ## Use cases
 

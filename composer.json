@@ -10,17 +10,18 @@
         "psr-4": { "tests\\": "tests/" }
     },
     "require": {
-        "php": "^8.0",
-        "symfony/console": "^5.4",
-        "symfony/dependency-injection": "^5.4",
+        "php": "^7.2.5|^8.0",
+        "symfony/console": "^4.4",
+        "symfony/dependency-injection": "^4.4",
         "symfony/dotenv": "^5.4",
-        "symfony/error-handler": "^5.4",
-        "symfony/finder": "^5.4",
-        "symfony/framework-bundle": "^5.4",
-        "symfony/http-kernel": "^5.4",
-        "symfony/routing": "^5.4",
+        "symfony/error-handler": "^4.4",
+        "symfony/finder": "^4.4",
+        "symfony/framework-bundle": "^4.4",
+        "symfony/http-foundation": "^4.4",
+        "symfony/http-kernel": "^4.4",
+        "symfony/routing": "^4.4",
         "symfony/runtime": "^5.4",
-        "symfony/yaml": "^5.4"
+        "symfony/yaml": "^4.4"
     },
     "config": {
         "allow-plugins": {

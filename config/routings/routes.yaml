@@ -1,4 +1,4 @@
-# Allows Route attributes in controllers, for example:
+# Routes of the controllers, for example:
 #
 # ```php
 # <?php
@@ -7,11 +7,9 @@
 #
 # use Symfony\Component\HttpFoundation\Request;
 # use Symfony\Component\HttpFoundation\Response;
-# use Symfony\Component\Routing\Annotation\Route;
 #
 # class SayHelloController
 # {
-#     #[Route('/say-hello', methods: ['GET'], name: self::class)]
 #     public function __invoke(Request $request): Response
 #     {
 #         $name = $request->query->get('name', 'world');
@@ -22,6 +20,10 @@
 #     }
 # }
 # ```
-controllers:
-    resource: ../../src/
-    type: annotation
+#
+# ```yaml
+# say_hello:
+#     path: /say-hello
+#     controller: App\Controller\SayHelloController
+#     methods: [GET]
+# ```

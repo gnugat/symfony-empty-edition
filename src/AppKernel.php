@@ -7,7 +7,6 @@ use Symfony\Component\HttpKernel\Kernel;
 
 class AppKernel extends Kernel
 {
-    #[\Override]
     public function registerBundles(): iterable
     {
         // Taken from symfony/framework-bundle's MicroKernelTrait
@@ -19,13 +18,13 @@ class AppKernel extends Kernel
         }
     }
 
-    #[\Override]
     public function registerContainerConfiguration(LoaderInterface $loader): void
     {
         $loader->load(__DIR__.'/../config/services.yaml');
+        // For example `services_test.yaml`
+        $loader->load(__DIR__."/../config/{services}_{$this->environment}.yaml", 'glob');
     }
 
-    #[\Override]
     public function getProjectDir(): string
     {
         // `Kernel` can find it, by looking for `composer.json` on each request
