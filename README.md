@@ -38,6 +38,12 @@ The values which depend on the machine or on the environment are in the `.env` f
 For example add `DATABASE_PASSWORD=` to `.env`, set its value in `.env.local` (which isn't committed),
 then use it in the configuration with `'%env(DATABASE_PASSWORD)%'`.
 
+`APP_SECRET` is empty: Symfony only needs it for some features, such as signed URLs. To generate one:
+
+```
+php -r 'echo bin2hex(random_bytes(16)), "\n";'
+```
+
 The environment is set by `APP_ENV`, and it's `dev` by default. In production:
 
 * set `APP_ENV=prod`, and the other values, as real environment variables: they have priority over the `.env` files

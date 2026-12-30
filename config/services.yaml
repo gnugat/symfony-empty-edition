@@ -2,6 +2,7 @@ imports:
     - { resource: services/ }
 
 framework:
+    secret: '%env(APP_SECRET)%'
     router:
         resource: '%kernel.project_dir%/config/routings/'
         type: directory
