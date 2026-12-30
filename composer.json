@@ -11,10 +11,10 @@
     },
     "require": {
         "php": "^8.4",
-        "symfony/console": "^8.0",
-        "symfony/finder": "^8.0",
-        "symfony/framework-bundle": "^8.0",
-        "symfony/yaml": "^8.0"
+        "symfony/console": "^8.2",
+        "symfony/finder": "^8.2",
+        "symfony/framework-bundle": "^8.2",
+        "symfony/yaml": "^8.2"
     },
     "config": {
         "bump-after-update": true,
