@@ -44,6 +44,8 @@ then use it in the configuration with `'%env(DATABASE_PASSWORD)%'`.
 php -r 'echo bin2hex(random_bytes(16)), "\n";'
 ```
 
+Set `DEFAULT_URI` to the URL of your website, to generate absolute URLs in commands.
+
 The environment is set by `APP_ENV`, and it's `dev` by default. In production:
 
 * set `APP_ENV=prod`, and the other values, as real environment variables: they have priority over the `.env` files

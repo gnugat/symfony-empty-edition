@@ -6,6 +6,7 @@ framework:
     router:
         resource: '%kernel.project_dir%/config/routings/'
         type: directory
+        default_uri: '%env(DEFAULT_URI)%'
 
 when@test:
     framework:
