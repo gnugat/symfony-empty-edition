@@ -19,12 +19,24 @@ composer create-project gnugat/symfony-empty-edition my-project
 
 ## Differences with Symfony's skeleton
 
-* No Symfony Flex, Dotenv or Runtime: add the packages you really need, and configure them yourself
-* The front controller is `web/app.php`, change the environment using the `SYMFONY_ENV` environment variable
-  (it's `prod` by default)
+* No Symfony Flex or Runtime: add the packages you really need, and configure them yourself
+* The front controller is `web/app.php`
 * The configuration is in `config/services.yaml` and in the `config/services` directory
 * The routes are in the `config/routings` directory, which already enables the `#[Route]` attribute
   for the classes in `src/Controller`
+
+## Environment variables
+
+The values which depend on the machine or on the environment are in the `.env` files, read by
+[Dotenv](https://symfony.com/doc/current/configuration.html#configuring-environment-variables-in-env-files).
+For example add `DATABASE_PASSWORD=` to `.env`, set its value in `.env.local` (which isn't committed),
+then use it in the configuration with `'%env(DATABASE_PASSWORD)%'`.
+
+The environment is set by `APP_ENV`, and it's `dev` by default. In production:
+
+* set `APP_ENV=prod`, and the other values, as real environment variables: they have priority over the `.env` files
+* run `bin/console dotenv:dump prod` when deploying, to compile the `.env` files into `.env.local.php`:
+  they aren't parsed on each request anymore
 
 ## Use cases
 

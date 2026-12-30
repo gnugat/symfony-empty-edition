@@ -8,11 +8,17 @@ require_once __DIR__.'/../vendor/autoload.php';
 use App\AppKernel;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Component\Console\Input\ArgvInput;
+use Symfony\Component\Dotenv\Dotenv;
 
 $input = new ArgvInput();
-$env = $input->getParameterOption(['--env', '-e'], 'dev');
-$debug = !$input->hasParameterOption(['--no-debug', '']) && $env !== 'prod';
+if (null !== $env = $input->getParameterOption(['--env', '-e'], null, true)) {
+    $_SERVER['APP_ENV'] = $_ENV['APP_ENV'] = $env;
+}
+if ($input->hasParameterOption('--no-debug', true)) {
+    $_SERVER['APP_DEBUG'] = $_ENV['APP_DEBUG'] = '0';
+}
+(new Dotenv())->bootEnv(__DIR__.'/../.env');
 
-$kernel = new AppKernel($env, $debug);
+$kernel = new AppKernel($_SERVER['APP_ENV'], (bool) $_SERVER['APP_DEBUG']);
 $application = new Application($kernel);
 $application->run($input);

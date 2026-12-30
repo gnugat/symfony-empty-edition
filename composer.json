@@ -12,6 +12,7 @@
     "require": {
         "php": "^8.4",
         "symfony/console": "^8.2",
+        "symfony/dotenv": "^8.2",
         "symfony/finder": "^8.2",
         "symfony/framework-bundle": "^8.2",
         "symfony/yaml": "^8.2"
