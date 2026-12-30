@@ -1,24 +1,17 @@
 #!/usr/bin/env php
 <?php
 
-set_time_limit(0);
-
-require_once __DIR__.'/../vendor/autoload.php';
-
 use App\AppKernel;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
-use Symfony\Component\Console\Input\ArgvInput;
-use Symfony\Component\Dotenv\Dotenv;
 
-$input = new ArgvInput();
-if (null !== $env = $input->getParameterOption(['--env', '-e'], null, true)) {
-    $_SERVER['APP_ENV'] = $_ENV['APP_ENV'] = $env;
+if (!is_file(dirname(__DIR__).'/vendor/autoload_runtime.php')) {
+    throw new LogicException('Dependencies are missing. Try running "composer install".');
 }
-if ($input->hasParameterOption('--no-debug', true)) {
-    $_SERVER['APP_DEBUG'] = $_ENV['APP_DEBUG'] = '0';
-}
-(new Dotenv())->bootEnv(__DIR__.'/../.env');
 
-$kernel = new AppKernel($_SERVER['APP_ENV'], (bool) $_SERVER['APP_DEBUG']);
-$application = new Application($kernel);
-$application->run($input);
+require_once dirname(__DIR__).'/vendor/autoload_runtime.php';
+
+return static function (array $context) {
+    $kernel = new AppKernel($context['APP_ENV'], (bool) $context['APP_DEBUG']);
+
+    return new Application($kernel);
+};

@@ -17,13 +17,19 @@ Use [Composer](https://getcomposer.org/) to create a new application:
 composer create-project gnugat/symfony-empty-edition my-project
 ```
 
+To try it, use PHP's built-in web server:
+
+```
+cd my-project
+php -S 127.0.0.1:8000 -t public
+```
+
 ## Differences with Symfony's skeleton
 
-* No Symfony Flex or Runtime: add the packages you really need, and configure them yourself
-* The front controller is `web/app.php`
+* No Symfony Flex: add the packages you really need, and configure them yourself
 * The configuration is in `config/services.yaml` and in the `config/services` directory
 * The routes are in the `config/routings` directory, which already enables the `#[Route]` attribute
-  for the classes in `src/Controller`
+  for the controllers in `src`
 
 ## Environment variables
 
@@ -37,6 +43,19 @@ The environment is set by `APP_ENV`, and it's `dev` by default. In production:
 * set `APP_ENV=prod`, and the other values, as real environment variables: they have priority over the `.env` files
 * run `bin/console dotenv:dump prod` when deploying, to compile the `.env` files into `.env.local.php`:
   they aren't parsed on each request anymore
+
+## FrankenPHP
+
+[FrankenPHP](https://frankenphp.dev) can run the application, as `public/index.php` uses the
+[Runtime component](https://symfony.com/doc/current/components/runtime.html).
+In worker mode, the application stays in memory between requests:
+
+```
+APP_ENV=prod APP_DEBUG=0 frankenphp php-server --root public --worker public/index.php
+```
+
+The services that keep data have to implement `Symfony\Contracts\Service\ResetInterface`,
+so that it isn't shared between requests.
 
 ## Use cases
 
