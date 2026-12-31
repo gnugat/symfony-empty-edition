@@ -6,7 +6,6 @@
 !var/cache/.gitkeep
 
 !config/services/.gitkeep
-!config/routings/.gitkeep
 
 !/var/log
 /var/log/*
