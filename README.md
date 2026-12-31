@@ -1,13 +1,20 @@
 # Symfony Empty Edition
 
+> **Deprecated**: use [Symfony's skeleton](https://github.com/symfony/skeleton) instead,
+> `v8.2.3` is the last version of the Empty Edition.
+>
+> It was created in 2015, when new applications came from the Symfony Standard Edition and its many dependencies.
+> Since Symfony 4, they come from Symfony's skeleton: it's almost empty too, and Symfony Flex configures the packages you add.
+>
+> For fewer dependencies and better performance, replace FrameworkBundle
+> by [MicroFrameworkBundle](https://github.com/gnugat/micro-framework-bundle) in it.
+>
+> Applications created from the Empty Edition don't depend on it, so they keep working.
+
 A skeleton allowing you to create an empty Symfony application: it is provided without
 any libraries or bundles (except for Symfony's FrameworkBundle).
 
 You can then start building on it, and install the dependencies you need.
-
-> **Note**: [Symfony's skeleton](https://github.com/symfony/skeleton) comes with Symfony Flex,
-> which configures the packages you install. If you don't feel comfortable with
-> configuring them yourself yet, you should probably use it.
 
 ## Installation
 
