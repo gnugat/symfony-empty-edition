@@ -48,7 +48,14 @@ then use it in the configuration with `'%env(DATABASE_PASSWORD)%'`.
 php -r 'echo bin2hex(random_bytes(16)), "\n";'
 ```
 
-Set `DEFAULT_URI` to the URL of your website, to generate absolute URLs in commands (only its scheme and host are used).
+To generate absolute URLs in commands, set the scheme and the host of your website in `config/services.yaml`
+(it's `http://localhost` by default):
+
+```yaml
+parameters:
+    router.request_context.scheme: 'https'
+    router.request_context.host: 'example.com'
+```
 
 The environment is set by `APP_ENV`, and it's `dev` by default. In production:
 

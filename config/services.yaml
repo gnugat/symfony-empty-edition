@@ -13,11 +13,6 @@ framework:
         type: directory
         utf8: true
 
-parameters:
-    # For the URLs generated in commands
-    router.request_context.scheme: '%env(key:scheme:url:DEFAULT_URI)%'
-    router.request_context.host: '%env(key:host:url:DEFAULT_URI)%'
-
 services:
     _defaults:
         autowire: true
