@@ -28,7 +28,7 @@ php -S 127.0.0.1:8000 -t public
 
 * No Symfony Flex: add the packages you really need, and configure them yourself
 * The configuration is in `config/services.yaml` and in the `config/services` directory
-* The routes are in the `config/routings` directory, which already enables the `#[Route]` attribute
+* The routes are in `config/routes.yaml`, which already enables the `#[Route]` attribute
   for the controllers in `src`
 
 ## Environment variables

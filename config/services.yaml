@@ -4,8 +4,7 @@ imports:
 framework:
     secret: '%env(APP_SECRET)%'
     router:
-        resource: '%kernel.project_dir%/config/routings/'
-        type: directory
+        resource: '%kernel.project_dir%/config/routes.yaml'
         default_uri: '%env(DEFAULT_URI)%'
 
 when@test:
